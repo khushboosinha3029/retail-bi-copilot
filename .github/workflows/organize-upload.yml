@@ -1,0 +1,61 @@
+name: Organize initial upload
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/organize-upload.yml'
+permissions:
+  contents: write
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore intended project layout
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p copilot data tests docs .streamlit
+          git mv __init__.py analytics.py assistant.py data.py forecast.py copilot/
+          git mv ATTRIBUTION.md audit.json online_retail_clean.csv.gz data/
+          git mv test_app.py test_core.py tests/
+          git mv INTERVIEW_GUIDE.md docs/
+          cat > .gitignore <<'EOF'
+          __pycache__/
+          *.py[cod]
+          .venv/
+          .env
+          .streamlit/secrets.toml
+          .DS_Store
+          *.xlsx
+          *.sqlite*
+          EOF
+          cat > .gitattributes <<'EOF'
+          *.py text eol=lf
+          *.md text eol=lf
+          *.gz binary
+          EOF
+          cat > data/.gitignore <<'EOF'
+          # The attributed, transformed CSV and audit are intentionally tracked.
+          *.xlsx
+          *.zip
+          EOF
+          cat > .streamlit/config.toml <<'EOF'
+          [theme]
+          primaryColor = "#217a91"
+          backgroundColor = "#f6f8fb"
+          secondaryBackgroundColor = "#ffffff"
+          textColor = "#19334b"
+          font = "sans serif"
+          [server]
+          headless = true
+          [browser]
+          gatherUsageStats = false
+          EOF
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .gitignore .gitattributes data/.gitignore .streamlit/config.toml
+          git diff --cached --stat
+          git commit -m 'Restore package, data, tests and application configuration'
+          git push origin HEAD:main
