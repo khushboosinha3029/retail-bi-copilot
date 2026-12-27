@@ -1,0 +1,3 @@
+# The attributed, transformed CSV and audit are intentionally tracked.
+*.xlsx
+*.zip
