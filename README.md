@@ -1,5 +1,7 @@
 # Retail Intelligence Copilot
 
+**[Launch the live interactive demo](https://khushboo-retail-bi-copilot.streamlit.app/)** — no installation or API key required.
+
 **A business analytics and AI-assisted decision-support portfolio project for Khushboo Sinha**  
 MS Business Analytics · UC Irvine, Paul Merage School of Business
 
